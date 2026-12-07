@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MY VOCAB BOOK – Sổ Từ Vựng Ngoại Ngữ Thông Minh</title>
+  
+  <!-- Google Fonts hỗ trợ tiếng Việt, Pinyin và chữ Hán -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div class="brand" onclick="navigate('home')">
+      <div class="book-badge">📖</div>
+      <span>MY VOCAB BOOK</span>
+    </div>
+
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="globalSearch" placeholder="Tìm chữ Hán, Pinyin, IPA, nghĩa, tag, chủ đề..." aria-label="Tìm kiếm từ vựng">
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-secondary btn-sm" onclick="quickAddWord()" title="Thêm từ mới">
+        ➕ Thêm nhanh
+      </button>
+      <button class="icon-btn" onclick="navigate('flash')" title="Từ cần ôn hôm nay">
+        🔔<span class="badge-count" id="dueBadge">0</span>
+      </button>
+      <div class="user-avatar" title="Cuốn sổ của bạn" onclick="navigate('stats')">
+        ☁️
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LAYOUT ==================== -->
+  <div class="main-layout">
+    <!-- SIDEBAR NAVIGATION (10 MỤC HOÀN CHỈNH) -->
+    <aside class="sidebar">
+      <button class="nav-item active" data-nav="home" onclick="navigate('home')">
+        <span>🏠</span> Trang chủ
+      </button>
+      <button class="nav-item" data-nav="book" onclick="navigate('book')">
+        <span>📒</span> Sổ từ vựng
+      </button>
+      <button class="nav-item" data-nav="add" onclick="navigate('add')">
+        <span>✏️</span> Thêm từ mới
+      </button>
+      <button class="nav-item" data-nav="flash" onclick="navigate('flash')">
+        <span>🃏</span> Flashcard
+        <span class="nav-badge" id="navDueCount">0</span>
+      </button>
+      <button class="nav-item" data-nav="pron" onclick="navigate('pron')">
+        <span>🎤</span> Luyện phát âm
+      </button>
+      <button class="nav-item" data-nav="conv" onclick="navigate('conv')">
+        <span>💬</span> Phòng hội thoại AI
+      </button>
+      <button class="nav-item" data-nav="quiz" onclick="navigate('quiz')">
+        <span>📝</span> Kiểm tra từ vựng
+      </button>
+      <button class="nav-item" data-nav="cal" onclick="navigate('cal')">
+        <span>📅</span> Lịch ôn tập
+      </button>
+      <button class="nav-item" data-nav="stats" onclick="navigate('stats')">
+        <span>📊</span> Thống kê học tập
+      </button>
+      <button class="nav-item" data-nav="set" onclick="navigate('set')">
+        <span>⚙️</span> Cài đặt
+      </button>
+    </aside>
+
+    <!-- MAIN DYNAMIC CONTENT -->
+    <main class="content-area" id="mainContainer"></main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast-msg">Thông báo</div>
+
+  <!-- ==================== CÁC THƯ VIỆN HỖ TRỢ (CDN) ==================== -->
+  <!-- 1. Thư viện tạo Pinyin chuẩn có dấu -->
+  <script src="https://unpkg.com/pinyin-pro@3.24.2/dist/index.js"></script>
+  <!-- 2. Thư viện vẽ thứ tự nét chữ Hán chuẩn (HanziWriter) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <!-- 3. Thư viện đọc và xuất file Excel (.xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <!-- ==================== JAVASCRIPT MODULES THEO THỨ TỰ CHUẨN ==================== -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/hskDictionary.js"></script>
+  <script src="js/conversation.js"></script>
+  <script src="js/vocabBook.js"></script>
+  <script src="js/flashcardPro.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
